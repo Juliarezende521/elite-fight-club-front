@@ -26,7 +26,7 @@ function Financeiro() {
 
   const faturasQuery = useQuery({
     queryKey: [...queryKeys.alunoFaturas, alunoId],
-    queryFn: () => fetchStudentInvoices(alunoId as number),
+    queryFn: fetchStudentInvoices,
     enabled: Boolean(alunoId),
   });
 

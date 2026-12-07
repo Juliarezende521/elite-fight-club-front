@@ -4,6 +4,8 @@ export type StatusFatura = "PENDENTE" | "PARCIALMENTE_PAGA" | "VENCIDA" | "PAGA"
 
 export interface StudentInvoice {
   id: number;
+  alunoId?: number;
+  alunoNome?: string;
   mesReferencia: string;
   dataVencimento: string;
   valor: number | string;
@@ -26,8 +28,9 @@ export interface StudentPaymentPreference {
   atualizadaEm?: string;
 }
 
-export async function fetchStudentInvoices(alunoId: number) {
-  return http.get<StudentInvoice[]>(`/api/faturas/aluno/${alunoId}`);
+// O backend identifica o aluno pelo token; o front não envia id de aluno (card S2).
+export async function fetchStudentInvoices() {
+  return http.get<StudentInvoice[]>("/api/alunos/me/faturas");
 }
 
 export async function fetchStudentPaymentPreference() {
